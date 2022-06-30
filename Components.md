@@ -3,8 +3,10 @@
 * [`ContainerItemComponent`](#containeritemcomponent-component)
 * [`EquipmentItemComponent`](#equipmentitemcomponent-component)
 * [`MonsterComponent`](#monstercomponent-component)
+* [`SlideComponent`](#slidecomponent-component)
 * [`SocketComponent`](#socketcomponent-component)
 * [`SurfaceComponent`](#surfacecomponent-component)
+* [`WallObstacleComponent`](#wallobstacle-component)
 
 # ContainerItemComponent (Component)  
 * `ContainerItemComponent.onAcceptItem(item, champion)`  
@@ -85,6 +87,11 @@ Adds attack damage (shows in stats window). Can add just the min or max damage
 `ItemComponent` `weapon`: weapon used, or `nil` for unarmed attacks  
 `str` `attackType`: "melee", "missile", "throw" or "firearm"  
 `return number` or `return { min, max }`
+* `EquipmentItemComponent.onComputeDamageMultiplier(self, champion, weapon, attack, attackType)`  
+Multiplies attack damage (shows in stats window)  
+`ItemComponent` `weapon`: weapon used, or `nil` for unarmed attacks  
+`str` `attackType`: "melee", "missile", "throw" or "firearm" 
+`return number`  
 * `EquipmentItemComponent.onComputeDamageTaken(self, champion, attack, attacker, attackerType, dmg, dmgType, isSpell)`  
 Modifies damage taken by the champion  
 `attack`: component causing the damage, if applyable. Ex: TileDamager or CloudSpell components  
@@ -94,6 +101,9 @@ Modifies damage taken by the champion
 `str` `dmgType`: damage element  
 `bool` `isSpell`: Is true when the damage is caused by TileDamager or CloudSpell  
 `return dmg`  
+* `EquipmentItemComponent.onComputeDualWieldingModifier(self, champion, weapon, attack, attackType)`  
+Adds to dual wielding multiplier. By default it is 0.6, so returing 0.4 means dual wield damage is multiplied by 1 (shows in stats window)  
+`return number`  
 * `EquipmentItemComponent.onComputeItemWeight(self, champion, equipped)`  
 Multiplies weight of item during champion:getLoad()  
 `bool` `equipped`
@@ -210,6 +220,20 @@ Can be used to override the default party table
 `return defaultParty`
 
 
+# SlideComponent (Component)  
+(NEW) Allows for objects to be moved left and right. Mostly to be used with ladders. 
+* `SlideComponent:push(direction)`  
+* `SlideComponent:pushRight()`  
+* `SlideComponent:pushLeft()`  
+Attempts to move object in a direction  
+* `SlideComponent:destinationBlocked()`  
+* `SlideComponent:rightBlocked()`  
+* `SlideComponent:leftBlocked()`  
+Checks if object can be moved in a direction  
+* `SlideComponent:activate()`  
+* `SlideComponent:deactivate()`  
+
+
 # SocketComponent (Component)
 * `SocketComponent:getItemByIndex(index)`  
 `int` `index`: index of the item  
@@ -227,3 +251,6 @@ Returns an item component from this surface
 Causes the surface to drop an item on the floor. Triggers onRemoveItem hook if 'bool' is true  
 `ItemComponent` `item`: item you want to be dropped  
 
+
+# WallObstacleComponent (Component)
+(NEW) An obstacle that stands between tiles.
