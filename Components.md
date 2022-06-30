@@ -1,13 +1,5 @@
 # Index  
 
-* [`Champion`](#champion)
-* [`CharClass`](#charclass)
-* [`Conditions`](#conditions)
-* [`Skill`](#skill)
-* [`Spells`](#spells)
-* [`Traits`](#traits)
-* [`Weapon`](#weapon)
-
 * [`ContainerItemComponent`](#containeritemcomponent-component)
 * [`EquipmentItemComponent`](#equipmentitemcomponent-component)
 * [`MonsterComponent`](#monstercomponent-component)
@@ -17,51 +9,6 @@
 * [`UsableItemComponent`](#usableitemcomponent-component)
 * [`WallObstacleComponent`](#wallobstacle-component)
 
-
-# Champion
-* `Champion:setData(str name, int value)`   
-* `Champion:addData(str name, int value)`  
-* `Champion:getData(str name)`  
-Stores/gets values in a table  
-* `Champion:setCooldown(index, value)`  
-* `Champion:getCooldown(index)`  
-Directly change a champion's current cooldown  
-* `getConditionStacks(name)`  
-Returns the stack count of a condition  
-
-* `New stats usable with addStatModifier()`  
-`critical_multiplier`: Default 25  
-`critical_chance`: Default 5  
-`dual_wielding`: Default 0.6  
-`resist_fire_max`: Default 100  
-`resist_cold_max`: Default 100  
-`resist_shock_max`: Default 100  
-`resist_poison_max`: Default 100  
-
-
-# Conditions
-`maxStacks`: maximum number of stacks  
-`stackTimer`: timer it takes for each stack to count down after the initial timer has run  
-`healthBarColor`: {r,g,b,a} - colors the health bar  
-`energyBarColor`: {r,g,b,a} - colors the energy bar  
-`frameColor`: {r,g,b,a} - creates a frame around the champion, like with shields  
-`tickMode`: "deltaTime", "energy", "health". For energy and health, the tickInterval dictates amount per deltaTime  
-`leftHandTexture`, `rightHandTexture`: replaces hand graphic. Can use a GuiItem object or a texture  
-`noAttackPanelIcon`: makes items unusable in hand (eg: bear form)  
-
-
-# Weapon
-New weapon properties that work on all weapon types  
-`minDamageMod`: adds to the minimum damage of the weapon. The min damage doesn't go over the max damage -1  
-`maxDamageMod`: adds to the maximum damage of the weapon. The max damage doesn't go under the min damage +1  
-`attackPowerVariation`: changes damage variation of the weapon (default 0.5)  
-`critMultiplier`: adds to your current critical multiplier, which is 25  
-`jamChance`: any weapon can jam if they contain this value  
-`jamText`: used to replace the "Jammed!" text  
-`velocity`: mutliplies the base velocity for projectiles. Works with missile weapons and throw weapons  
-`attackFire`, `attackCold`, `attackShock`, `attackPoison`: adds elemental damage to the attack
-
-# Traits 
 
 # ContainerItemComponent (Component)  
 * `ContainerItemComponent.onAcceptItem(item, champion)`  
