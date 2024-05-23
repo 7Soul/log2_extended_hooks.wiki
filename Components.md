@@ -98,7 +98,7 @@ Multiplies attack damage (shows in stats window)
 Modifies damage taken by the champion  
 `attack`: component causing the damage, if applyable. Ex: TileDamager or CloudSpell components  
 `attacker`: if attacked my a monster, is the MonsterComponent doing the attack. Is nil if damaged by a trap or other environmental hazard  
-`str` `attackerType`: either "monster" or "projectile"  
+`str` `attackerType`: either "monster", "projectile" or "dot" (when you take damage from a status effect)
 `int` `dmg`: damage post mitigation  
 `str` `dmgType`: damage element  
 `bool` `isSpell`: Is true when the damage is caused by TileDamager or CloudSpell  
@@ -156,7 +156,7 @@ Returns a multiplier to the cost of a spell when casting
 * `EquipmentItemComponent.onComputeToHit(self, monster, champion, weapon, attack, attackType, damageType, toHit)`   
 Modifies final hit chance with attacks. Can return a number lower or higher than the usual 5/95 min/max hit chance  
 `return toHit`  
-* `EquipmentItemComponent.onHitTrigger(self, champion, weapon, attack, attackType, dmg, crit, backstab, monster)`   
+* `EquipmentItemComponent.onHitTrigger(self, champion, weapon, attack, attackType, dmg, dmgType, crit, backstab, monster)`   
 Called just before a monster takes damage  
 * `EquipmentItemComponent.onKillTrigger(self, champion, weapon, attack, attackType, dmg, crit, backstab, monster)`   
 Called from monster:damage() when the monster is about to die  
@@ -167,7 +167,7 @@ Triggers when a character levels up. Can return false to cancel level up
 `return bool`  
 * `EquipmentItemComponent.onPerformAddedDamage(self, champion, weapon, attack, attackType, element)`   
 Adds elemental damage to an attack  
-This function is called for each element, so to add damage of an specific element you can do:  
+This function is called for each element (the 4 magic elements, plus `pure`, `neutral` and `physical`), so to add damage of an specific element you can do:  
 `if (element == "fire") then  
 	return 10  
 end`  
