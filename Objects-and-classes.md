@@ -5,7 +5,6 @@
 * [`Conditions`](#conditions)
 * [`Skill`](#skill)
 * [`Spells`](#spells)
-* [`Traits`](#traits)
 * [`Weapon`](#weapon)
 * [`Equipment`](#equipment)
 
@@ -98,22 +97,22 @@ Power added per skill point
 
 # Weapon
 New weapon properties that work on all weapon types  
-`pierce`: base pierce amount
-`minDamageMod`: adds to the minimum damage of the weapon. The min damage doesn't go over the max damage -1  
-`maxDamageMod`: adds to the maximum damage of the weapon. The max damage doesn't go under the min damage +1  
-`attackPowerVariation`: changes damage variation of the weapon (default 0.5)  
-`critMultiplier`: adds to your current critical multiplier, which is 25 (2.5x) 
-`jamChance`: any weapon can jam if they contain this value  
-`jamText`: used to replace the "Jammed!" text  
-`velocity`: mutliplies the base velocity for projectiles. Works with missile weapons and throw weapons  
-`attackFire`, `attackCold`, `attackShock`, `attackPoison`: adds elemental damage to the attack
+* `pierce`: base pierce amount
+* `minDamageMod`: adds to the minimum damage of the weapon. The min damage doesn't go over the max damage -1  
+* `maxDamageMod`: adds to the maximum damage of the weapon. The max damage doesn't go under the min damage +1  
+* `attackPowerVariation`: changes damage variation of the weapon (default 0.5)  
+* `critMultiplier`: adds to your current critical multiplier, which is 25 (2.5x) 
+* `jamChance`: any weapon can jam if they contain this value  
+* `jamText`: used to replace the "Jammed!" text  
+* `velocity`: mutliplies the base velocity for projectiles. Works with missile weapons and throw weapons  
+* `attackFire`, `attackCold`, `attackShock`, `attackPoison`: adds elemental damage to the attack
 
 
 # Equipment
-`critMultiplier`: adds to your current critical multiplier, which is 25 (2.5x). Affects spells
-`criticalChance`: adds to your current critical chance. Affects spells
-`dualWielding`: adds to your current dual wielding damage, which is 60 (60%)
-`minDamageMod`: adds to the minimum damage of the weapon. The min damage doesn't go over the max damage -1  
-`maxDamageMod`: adds to the maximum damage of the weapon. The max damage doesn't go under the min damage +1  
-`threat`: affects the likelihood that an enemy targets you. Has a minimum  and maximum value of -1 and +1
-`requirements`: If the requirements aren't met, the stats aren't counted (but the item can still be equipped)
+* `critMultiplier`: adds to your current critical multiplier, which is 25 (2.5x). Affects spells
+* `criticalChance`: adds to your current critical chance. Affects spells
+* `dualWielding`: adds to your current dual wielding damage, which is 60 (60%)
+* `minDamageMod`: adds to the minimum damage of the weapon. The min damage doesn't go over the max damage -1  
+* `maxDamageMod`: adds to the maximum damage of the weapon. The max damage doesn't go under the min damage +1  
+* `threat`: affects the likelihood that an enemy targets you. Has a minimum  and maximum value of -1 and +1
+* `requirements`: If the requirements aren't met, the stats aren't counted (but the item can still be equipped)
