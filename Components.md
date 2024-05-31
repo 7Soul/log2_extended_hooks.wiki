@@ -79,7 +79,7 @@ Updated to include a reference to the monster being attacked
 `str` `attackType`: "melee", "missile", "throw" or "firearm"  
 `MonsterComponent` `monster`: monster being attacked   
 * `EquipmentItemComponent.onComputeCritMultiplier(self, champion, weapon, attack, attackType, monster)`  
-Adds to the crit multiplier of the champion where 1 = 100% more crit damage  
+Adds to the crit multiplier of the champion where 1 = 1% more crit damage  
 `ItemComponent` `weapon`: weapon used, or `nil` for unarmed attacks  
 `str` `attackType`: "melee", "missile", "throw" or "firearm"  
 `MonsterComponent` `monster`: monster being attacked  
