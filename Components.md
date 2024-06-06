@@ -3,6 +3,7 @@
 * [`ContainerItemComponent`](#containeritemcomponent-component)
 * [`EquipmentItemComponent`](#equipmentitemcomponent-component)
 * [`MonsterComponent`](#monstercomponent-component)
+* [`PartyComponent`](#partycomponent-component)
 * [`SlideComponent`](#slidecomponent-component)
 * [`SocketComponent`](#socketcomponent-component)
 * [`SurfaceComponent`](#surfacecomponent-component)
@@ -220,6 +221,15 @@ Called after every step for a champion that has the "herb_multiplication" trait.
 Can be used to override the default party table  
 `Table` `defaultParty`: table containing a table for each champion and their properties. See [hooks_def.lua#L597](https://github.com/7Soul/log2_extended_hooks/blob/32f1978810b0d96188730ce6d68e477b4393e324/hooks_def.lua#L597) for reference  
 `return defaultParty`
+
+* `PartyComponent:getMonstersAround()`  
+Gets the number of enemies in sight within a 4 tile (circular) radius around the party.
+
+* `PartyComponent:getAdjacentMonsters()`  
+Gets the number of enemies in sight within 1 tile around the party.
+
+* `PartyComponent:getAggroMonsters()`  
+Gets the number of enemies that see the party.
 
 
 # SlideComponent (Component)  
